@@ -1,6 +1,6 @@
 import { GitHubBanner, Refine, WelcomePage } from "@refinedev/core";
 import { DevtoolsPanel, DevtoolsProvider } from "@refinedev/devtools";
-import { RefineKbar, RefineKbarProvider } from "@refinedev/kbar";
+import { RefineKbar } from "@refinedev/kbar";
 
 import { useNotificationProvider } from "@refinedev/antd";
 import "@refinedev/antd/dist/reset.css";
@@ -16,7 +16,7 @@ import routerProvider, {
 import { App as AntdApp } from "antd";
 import { createClient } from "graphql-ws";
 import { BrowserRouter, Route, Routes } from "react-router";
-import { ColorModeContextProvider } from "./contexts/color-mode";
+// import { ColorModeContextProvider } from "./contexts/color-mode";
 import { authProvider } from "./providers/auth";
 
 const API_URL = "https://api.nestjs-query.refine.dev/graphql";
@@ -29,8 +29,8 @@ function App() {
   return (
     <BrowserRouter>
       <GitHubBanner />
-      <RefineKbarProvider>
-        <ColorModeContextProvider>
+      {/* <RefineKbarProvider> */}
+        {/* <ColorModeContextProvider>   */}
           <AntdApp>
             <DevtoolsProvider>
               <Refine
@@ -56,8 +56,8 @@ function App() {
               <DevtoolsPanel />
             </DevtoolsProvider>
           </AntdApp>
-        </ColorModeContextProvider>
-      </RefineKbarProvider>
+        {/* </ColorModeContextProvider>
+      </RefineKbarProvider> */}
     </BrowserRouter>
   );
 }
