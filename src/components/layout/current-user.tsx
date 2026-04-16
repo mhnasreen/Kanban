@@ -1,19 +1,30 @@
-import { Popover, Button } from 'antd'
+import { Popover } from 'antd'
 import React from 'react'
+import CustomAvatar from '../custom-avatar'
 
 const CurrentUser = () => {
   return (
-    <span>
-    <Popover
+    <>
+    {/* <Popover
     placement='bottomRight'
     trigger="click"
     overlayInnerStyle= {{padding : 0}}
     overlayStyle= {{ zIndex : 999}}
     >
-    TEST
-    </Popover>
+   <CustomAvatar />
+    </Popover> */}
+    <Popover
+  placement="bottomRight"
+  trigger="click"
+  styles={{
+    body: { padding: 0 }, // Replaces overlayInnerStyle
+    root: { zIndex: 999 }, // Replaces overlayStyle
+  }}
+>
+  <CustomAvatar />
+</Popover>
 
-    </span>
+    </>
   )
 }
 

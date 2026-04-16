@@ -11,11 +11,13 @@ import routerProvider, {
   DocumentTitleHandler,
   UnsavedChangesNotifier,
 } from "@refinedev/react-router";
-import { App as AntdApp, Layout } from "antd";
+import { App as AntdApp } from "antd";
+import Layout from "./components/layout";
 
 import { BrowserRouter, Outlet, Route, Routes } from "react-router";
 // import { ColorModeContextProvider } from "./contexts/color-mode";
 import { authProvider } from "./providers/auth";
+
 import {Home, ForgotPassword, Login, Register} from "./pages";
 
 
