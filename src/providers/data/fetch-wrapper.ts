@@ -9,7 +9,7 @@ type Error = {
 
 
 const customFetch = async(url: string, options:  RequestInit) => {  // (acts as middle ware)
-    const accessToken = localStorage.getItem('access_token');
+    const accessToken = localStorage.getItem("access_token");
 
     const headers = options.headers as Record<string, string>;
     return await fetch(url, {
@@ -19,17 +19,17 @@ const customFetch = async(url: string, options:  RequestInit) => {  // (acts as 
             Authorization: headers?.Authorization || `Bearer ${accessToken}`,
             "Content-Type": "application/json",
             "Apollo-Require-Preflight": "true",
-        }
-    })
-}
+        },
+    });
+};
 
 const getGraphQLErrors = (body: Record<"errors", GraphQLFormattedError[] | undefined>):
 Error | null => {
     if(!body) {
         return {
-            message: 'Unknown error',
-            statusCode: "INTERNAL_SERVER_ERROR"
-        }
+            message: "Unknown error",
+            statusCode: "INTERNAL_SERVER_ERROR",
+        };
     }
 
     if("errors" in body){
@@ -41,7 +41,7 @@ Error | null => {
         return {
             message: messages || JSON.stringify(errors),
             statusCode : code || 500
-        }
+        };
     }
     return null;
 }
