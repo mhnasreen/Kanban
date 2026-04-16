@@ -1,18 +1,19 @@
-import { GitHubBanner, Refine, WelcomePage } from "@refinedev/core";
+import { Authenticated, GitHubBanner, Refine} from "@refinedev/core";
 import { DevtoolsPanel, DevtoolsProvider } from "@refinedev/devtools";
-// import { RefineKbar } from "@refinedev/kbar";
+import { RefineKbar, RefineKbarProvider } from "@refinedev/kbar";
 
 import { useNotificationProvider } from "@refinedev/antd";
 import "@refinedev/antd/dist/reset.css";
 
 import { dataProvider, liveProvider } from "./providers/data";
 import routerProvider, {
+  CatchAllNavigate,
   DocumentTitleHandler,
   UnsavedChangesNotifier,
 } from "@refinedev/react-router";
-import { App as AntdApp } from "antd";
+import { App as AntdApp, Layout } from "antd";
 
-import { BrowserRouter, Route, Routes } from "react-router";
+import { BrowserRouter, Outlet, Route, Routes } from "react-router";
 // import { ColorModeContextProvider } from "./contexts/color-mode";
 import { authProvider } from "./providers/auth";
 import {Home, ForgotPassword, Login, Register} from "./pages";
@@ -22,7 +23,7 @@ function App() {
   return (
     <BrowserRouter>
       <GitHubBanner />
-      {/* <RefineKbarProvider> */}
+      <RefineKbarProvider>
         {/* <ColorModeContextProvider>   */}
           <AntdApp>
             <DevtoolsProvider>
@@ -40,14 +41,28 @@ function App() {
                 }}
               >
                 <Routes>
-                  <Route index element={<WelcomePage />} />
-                  <Route index element = {<Home />} />
+                  
+                 
                    <Route path = "/register" element = {<Register />} />
                   <Route path = "/login" element = {<Login />} />
                   <Route path = "/forgot-password" element= {<ForgotPassword />} />
                  
+// If authenticated ? login : Layout 
+                 <Route 
+                 element={<Authenticated 
+                 key = "authenticated-layout"
+                  fallback={<CatchAllNavigate to = "/login" />}
+                  
+                  >
+                     <Layout>
+                      <Outlet  />
+                    </Layout>
+                    </Authenticated>
+                 }>
+                  <Route index element = {<Home />} />
+                  </Route>
                 </Routes>
-                {/* <RefineKbar /> */}
+                <RefineKbar />
                 <UnsavedChangesNotifier />
                 <DocumentTitleHandler />
               </Refine>
@@ -56,6 +71,7 @@ function App() {
           </AntdApp>
         {/* </ColorModeContextProvider>
       </RefineKbarProvider> */}
+        </RefineKbarProvider> 
     </BrowserRouter>
   );
 }
